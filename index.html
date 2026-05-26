@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axenova Agency | Premium Digital Solutions</title>
+  
+  <link class="styles-target" rel="stylesheet" href="style.css">
+  
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
+  <style>
+    .logo-animation-container {
+      display: flex;
+      justify-content: space-between; 
+      align-items: center;
+      margin: 10px auto 15px auto; 
+      width: 100%; 
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 14px 35px; 
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(217, 0, 255, 0.792);
+      border-radius: 9px; 
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      box-shadow: inset 0 0 15px rgba(175, 62, 245, 0.05), 0 5px 20px rgba(241, 52, 52, 0.936);
+    }
+
+    .anim-letter {
+      font-size: 24px; 
+      font-weight: 900;
+      color: #b043fd;
+      text-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      display: inline-block;
+      opacity: 0;
+      animation: convergeLetters 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+                 smoothSlideWave 1.5s ease-in-out infinite alternate;
+    }
+
+    /* প্রথম ওড়ার অ্যানিমেশন */
+    @keyframes convergeLetters {
+      to {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    /* অল-টাইম স্লো-মোশন স্লাইড */
+    @keyframes smoothSlideWave {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px); 
+      }
+    }
+
+    .let-A { transform: translate(-180px, -60px) scale(0.3) rotate(-90deg); animation-delay: 0.1s, 1.6s; }
+    .let-X { transform: translate(-70px, -160px) scale(0.3) rotate(45deg); animation-delay: 0.2s, 1.8s; }
+    .let-E { transform: translate(0px, -180px) scale(0.3); animation-delay: 0.3s, 2.0s; color: #fc9504; text-shadow: 0 0 12px rgba(252, 203, 4, 0.6); }
+    .let-N { transform: translate(70px, -160px) scale(0.3) rotate(-45deg); animation-delay: 0.4s, 2.2s; }
+    .let-O { transform: translate(180px, -60px) scale(0.3) rotate(90deg); animation-delay: 0.5s, 2.4s; }
+    .let-V { transform: translate(100px, 140px) scale(0.3); animation-delay: 0.6s, 2.6s; }
+    .let-A2 { transform: translate(-100px, 140px) scale(0.3); animation-delay: 0.7s, 2.8s; }
+  </style>
+</head>
+<body>
+
+<nav class="desktop-nav">
+  <div class="logo">AXENOVA</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li>
+      <a href="demo-cards.html" class="nav-link" style="color: #0077ff; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; transition: all 0.3s ease;">
+         Demo Cards <span style="font-size: 14px;">🪄</span>
+      </a>
+    </li>
+    <li><a href="#" class="nav-link tuition-btn-nav" style="color: #FCCB04; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; transition: all 0.3s ease;">Tuition <span class="nav-icon-span" style="font-size: 14px;">🎓</span></a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button class="theme-toggle">☀️ Light Mode</button></li>
+  </ul>
+</nav>
+
+<header id="home" style="position: relative; padding-top: 15px !important; text-align: center;">
+  
+  <div class="logo-animation-container">
+    <span class="anim-letter let-A">A</span>
+    <span class="anim-letter let-X">X</span>
+    <span class="anim-letter let-E">E</span>
+    <span class="anim-letter let-N">N</span>
+    <span class="anim-letter let-O">O</span>
+    <span class="anim-letter let-V">V</span>
+    <span class="anim-letter let-A2">A</span>
+  </div>
+
+  <div style="position: relative; display: inline-block; margin-bottom: 5px;">
+    <h1 style="margin: 0; display: inline-block;">AXENOVA AGENCY</h1>
+    <a href="profile.html" class="profile-logo-link" style="color: #ff6600; font-size: 38px; text-decoration: none; transition: all 0.3s ease; position: absolute; top: -4px; right: -45px;" title="View Profile">
+      <i class='bx bx-user-circle'></i>
+    </a>
+  </div>
+
+  <p>Next-Gen Web Development, Visual Storytelling & Strategic Branding</p>
+  
+  <div class="hero-cta-container" style="max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; padding: 0 10px;">
+    <a href="#services" class="btn" style="display: block; width: 100%; text-align: center; box-sizing: border-box;">Explore Services</a>
+    
+    <a href="team.html" class="btn team-story-btn" style="display: block; width: 100%; text-align: center; box-sizing: border-box; background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 51, 102, 0.15)); border: 1px solid rgba(0, 212, 255, 0.4); color: #fff; text-shadow: 0 0 10px rgba(0,212,255,0.5);">
+      Our Team Member Story
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item"><span>50+</span> Projects Done</div>
+    <div class="stat-item"><span>99%</span> Happy Clients</div>
+    <div class="stat-item"><span>24/7</span> Expert Support</div>
+  </div>
+
+  <p class="tech-badge-title" style="font-size: 11px; opacity: 0.5; margin-top: 50px; letter-spacing: 3px; font-weight: 600;">
+    POWERING DIGITAL INFRASTRUCTURE WITH MODERN STACKS
+  </p>
+  
+  <div class="tech-icons" style="font-size: 28px; display: flex; gap: 18px; justify-content: center; margin-top: 15px;">
+    <a href="#services" style="color: #00d4ff; text-decoration: none;"><i class='bx bx-code-alt'></i></a>
+    <a href="https://www.instagram.com/axenova_2026?igsh=dzUwMHl3dWl0Ymhj" target="_blank" style="color: #e1306c; text-decoration: none;"><i class='bx bxl-instagram'></i></a>
+    <a href="https://wa.me/918759982362" target="_blank" style="color: #25d366; text-decoration: none;"><i class='bx bxl-whatsapp'></i></a>
+  </div>
+</header>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>💻 Web Development</h3>
+      <p>Business websites, portfolio, landing pages</p>
+      <button onclick="openModal('Web Development')">Order Now</button>
+    </div>
+    <div class="card">
+      <h3>🎨 UI/UX Design</h3>
+      <p>Modern app design, web layouts, and prototyping</p>
+      <button onclick="openModal('UI/UX Design')">Order Now</button>
+    </div>
+    <div class="card">
+      <h3>🎬 Video Editing</h3>
+      <p>YouTube, Reels, Ads, and cinematic editing</p>
+      <button onclick="openModal('Video Editing')">Order Now</button>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt-bg">
+  <div class="container" style="max-width: 900px; margin: auto; text-align: left;">
+    <h2 style="text-align: center; margin-bottom: 40px; font-size: 36px;">About Us</h2>
+    <p style="font-size: 18px; line-height: 1.8; margin-bottom: 30px; text-align: center;">
+      Welcome to <strong>Axenova Agency</strong>, a premier digital hub where innovation meets execution. We are dedicated to empowering businesses and creators by transforming bold ideas into high-impact digital experiences.
+    </p>
+    <div class="grid" style="display: flex; gap: 30px; margin-top: 40px;">
+      <div style="flex: 1; min-width: 280px;">
+        <h3 style="color: #00d4ff; margin-bottom: 15px;">🚀 Our Mission</h3>
+        <p style="font-size: 15px; line-height: 1.6;">
+          Our mission is simple: to bridge the gap between creative vision and technical reality. We design customized digital ecosystems through robust clean code, immersive cinematic video production, and conversion-focused branding strategies.
+        </p>
+      </div>
+      <div style="flex: 1; min-width: 280px;">
+        <h3 style="color: rgb(255, 204, 0); margin-bottom: 15px;">🎯 Why Axenova?</h3>
+        <p style="font-size: 15px; line-height: 1.6;">
+          At Axenova, we treat every project as a unique collaboration. Combining modern web frameworks, user-centric UI/UX architecture, and sharp post-production workflows, we deliver pixel-perfect digital solutions.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="alt-bg">
+  <h2>Our Pricing</h2>
+  <div class="grid">
+    <div class="card pricing-card">
+      <h3>Starter</h3>
+      <h4>$99</h4>
+      <p>Landing Page + Basic Logo</p>
+      <button onclick="openModal('Starter Plan')">Click</button>
+    </div>
+    <div class="card pricing-card popular">
+      <h3>Business</h3>
+      <h4>$249</h4>
+      <p>Full Website + SEO + Ads</p>
+      <button onclick="openModal('Business Plan')">Click</button>
+    </div>
+  </div>
+</section>
+
+<section id="blog" style="padding: 80px 0; max-width: 1200px; margin: 0 auto;">
+  <style>
+    #blog .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+    #blog .blog-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    #blog .blog-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0, 212, 255, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+    #blog .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      opacity: 0.5;
+      margin-top: 18px;
+    }
+    #blog .blog-read-btn {
+      align-self: flex-start;
+      margin-top: 25px;
+      background: transparent;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    #blog .blog-read-btn svg {
+      transition: transform 0.3s ease;
+    }
+    #blog .blog-read-btn:hover svg {
+      transform: translateX(4px);
+    }
+    
+    /* Dynamic Tag & Button Colors */
+    #blog .btn-design { border: 1px solid rgba(0, 212, 255, 0.25); color: #00d4ff; }
+    #blog .btn-design:hover { background: #00d4ff; color: #000; box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+    
+    #blog .btn-dev { border: 1px solid rgba(252, 203, 4, 0.25); color: rgb(252, 203, 4); }
+    #blog .btn-dev:hover { background: rgb(252, 203, 4); color: #000; box-shadow: 0 0 20px rgba(252, 203, 4, 0.3); }
+    
+    #blog .btn-tech { border: 1px solid rgba(168, 85, 247, 0.25); color: rgb(168, 85, 247); }
+    #blog .btn-tech:hover { background: rgb(168, 85, 247); color: #fff; box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
+
+    /* View All Button Styling */
+    #blog .view-all-container {
+      text-align: center;
+      margin-top: 50px;
+    }
+    #blog .view-all-btn {
+      background: rgba(182, 55, 214, 0.532);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f308db;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #blog .view-all-btn:hover {
+      background: #06f031;
+      color: #000;
+      transform: scale(1.03);
+    }
+  </style>
+
+  <h2 style="text-align: center; font-size: 38px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px;">Latest Insights & Blog</h2>
+  <p class="section-subtitle" style="text-align: center; opacity: 0.6; font-size: 16px; margin-top: 0; margin-bottom: 55px; letter-spacing: 0.5px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+    Stay ahead with the latest industry frameworks, design standards, and development strategies.
+  </p>
+  
+  <div class="blog-grid">
+    <!-- Card 1: Design -->
+    <div class="blog-card">
+      <div>
+        <span class="blog-tag" style="font-size: 11px; font-weight: 700; color: #00d4ff; background: rgba(0, 212, 255, 0.08); padding: 6px 14px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;">DESIGN</span>
+        <h3 style="margin-top: 20px; font-size: 22px; line-height: 1.4; font-weight: 600;">Modern UI/UX Frameworks in 2026</h3>
+        <p style="font-size: 14px; opacity: 0.7; margin-top: 12px; line-height: 1.6;">Discover how micro-interactions, dark-mode ergonomics, and immersive spatial UI design keep users hooked to digital layouts.</p>
+        <div class="blog-meta">
+          <span>May 24, 2026</span>
+          <span>•</span>
+          <span>4 min read</span>
+        </div>
+      </div>
+      <button class="blog-read-btn btn-design" onclick="openBlogModal('Modern UI/UX Frameworks in 2026', 'Discover how micro-interactions, dark-mode ergonomics, and immersive spatial UI design keep users hooked to digital layouts.')">
+        Read More 
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+    
+    <!-- Card 2: Dev Systems -->
+    <div class="blog-card">
+      <div>
+        <span class="blog-tag" style="font-size: 11px; font-weight: 700; color: rgb(252, 203, 4); background: rgba(252, 203, 4, 0.08); padding: 6px 14px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;">DEV SYSTEMS</span>
+        <h3 style="margin-top: 20px; font-size: 22px; line-height: 1.4; font-weight: 600;">Why Speed is Critical for Sales</h3>
+        <p style="font-size: 14px; opacity: 0.7; margin-top: 12px; line-height: 1.6;">Slow websites kill business conversions. Learn the core web vitals and asset optimization techniques that keep bounce rates near absolute zero.</p>
+        <div class="blog-meta">
+          <span>May 18, 2026</span>
+          <span>•</span>
+          <span>5 min read</span>
+        </div>
+      </div>
+      <button class="blog-read-btn btn-dev" onclick="openBlogModal('Why Speed is Critical for Sales', 'Slow websites kill business conversions. Modern search engines heavily penalize high latency. Optimizing image compression, lazy loading, and edge delivery ensures maximum user retention.')">
+        Read More 
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- Card 3: Architecture -->
+    <div class="blog-card">
+      <div>
+        <span class="blog-tag" style="font-size: 11px; font-weight: 700; color: rgb(168, 85, 247); background: rgba(168, 85, 247, 0.08); padding: 6px 14px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;">ARCHITECTURE</span>
+        <h3 style="margin-top: 20px; font-size: 22px; line-height: 1.4; font-weight: 600;">Scaling Real-Time Tech Ecosystems</h3>
+        <p style="font-size: 14px; opacity: 0.7; margin-top: 12px; line-height: 1.6;">A deep dive into integrating real-time databases, scalable cloud architecture, and secure automated syncing for high-traffic products.</p>
+        <div class="blog-meta">
+          <span>May 12, 2026</span>
+          <span>•</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+      <button class="blog-read-btn btn-tech" onclick="openBlogModal('Scaling Real-Time Tech Ecosystems', 'Building a modern real-time platform requires scalable backends and robust data syncing pipelines. Utilizing edge computing combined with optimized state management ensures your architecture scales seamlessly.')">
+        Read More 
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom CTA: View All Posts -->
+  <div class="view-all-container">
+    <button class="view-all-btn" onclick="window.location.href='blog.html'">View All Articles</button>
+  </div>
+</section>
+<script>
+  setInterval(() => {
+    const letters = document.querySelectorAll('.anim-letter');
+    
+    // ১. প্রথমে অক্ষরগুলোকে র‍্যান্ডমলি চারিদিকে ছড়িয়ে দেওয়া (Scatter Effect)
+    letters.forEach(letter => {
+      letter.style.transition = 'all 1s cubic-bezier(0.25, 0.8, 0.25, 1)';
+      
+      // যেকোনো র‍্যান্ডম পজিশনে ছিটকে যাবে
+      const randomX = (Math.random() - 0.5) * 350;
+      const randomY = (Math.random() - 0.5) * 350;
+      const randomRotate = (Math.random() - 0.5) * 360;
+      
+      letter.style.transform = `translate(${randomX}px, ${randomY}px) scale(0.2) rotate(${randomRotate}deg)`;
+      letter.style.opacity = '0';
+    });
+
+    // ২. ছিটকে যাওয়ার ঠিক ১.২ সেকেন্ড পর কন্টেইনারটি রিফ্রেশ হয়ে আবার সুন্দর করে কনভার্জ হবে
+    setTimeout(() => {
+      const container = document.querySelector('.logo-animation-container');
+      if (container) {
+        const clone = container.cloneNode(true);
+        // ক্লোন করা উপাদানের ইনলাইন স্টাইল মুছে ফেলা যাতে মূল CSS আবার কাজ করে
+        Array.from(clone.children).forEach(child => child.removeAttribute('style'));
+        container.parentNode.replaceChild(clone, container);
+      }
+    }, 1200);
+
+  }, 17000); // প্রতি ৩০ সেকেন্ড (৩০০০০ মিলিসেকেন্ড) পর পর লুপটি চলবে
+</script>
+
+</body>
+</html>
+
+<section id="contact" class="alt-bg" style="padding: 60px 20px;">
+  <h2>Contact Us</h2>
+  <p class="section-subtitle" style="text-align: center; opacity: 0.7; font-size: 15px; margin-top: -15px; margin-bottom: 50px; letter-spacing: 1px;">
+    Have a project in mind? Reach out directly or drop us a quick query message.
+  </p>
+  
+  <div class="contact-wrapper">
+    
+    <div class="contact-info-panel">
+      <h3>Get In Touch</h3>
+      <p style="opacity: 0.7; font-size: 14px; margin-bottom: 30px; line-height: 1.6; text-align: left;">
+        Connect with Axenova networks for immediate consulting or support services.
+      </p>
+      
+      <div class="info-links-list" style="display: flex; flex-direction: column; gap: 16px;">
+        
+        <a href="tel:+918759982362" class="info-item-link" style="display: flex; align-items: center; text-align: left; text-decoration: none; padding: 14px 18px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(0, 212, 255, 0.1); border-radius: 12px; transition: all 0.3s ease;">
+          <span class="info-icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; margin-right: 18px; width: 42px; height: 42px; background: rgba(255, 33, 102, 0.1); border-radius: 50%;">📞</span>
+          <div class="info-text-details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px;">
+            <span class="info-label" style="font-size: 11px; font-weight: 700; opacity: 0.5; letter-spacing: 1px; text-transform: uppercase; color: #fa0404;">Call or Text</span>
+            <span class="info-value" style="font-size: 15px; font-weight: 600; color: #070707;">+91 8759982362</span>
+          </div>
+        </a>
+
+        <a href="mailto:axenovaagency@gmail.com" class="info-item-link" style="display: flex; align-items: center; text-align: left; text-decoration: none; padding: 14px 18px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(0, 212, 255, 0.1); border-radius: 12px; transition: all 0.3s ease;">
+          <span class="info-icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; margin-right: 18px; width: 42px; height: 42px; background: rgba(0, 212, 255, 0.1); border-radius: 50%;">✉️</span>
+          <div class="info-text-details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px;">
+            <span class="info-label" style="font-size: 11px; font-weight: 700; opacity: 0.5; letter-spacing: 1px; text-transform: uppercase; color: #fa0404;">Official Email</span>
+            <span class="info-value" style="font-size: 14px; font-weight: 600; color: #4705fe; word-break: break-all;">axenovaagency@gmail.com</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/918759982362" target="_blank" class="info-item-link whatsapp-channel" style="display: flex; align-items: center; text-align: left; text-decoration: none; padding: 14px 18px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(0, 212, 255, 0.1); border-radius: 12px; transition: all 0.3s ease;">
+          <span class="info-icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; margin-right: 18px; width: 42px; height: 42px; background: rgba(37, 211, 102, 0.1); border-radius: 50%;">💬</span>
+          <div class="info-text-details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px;">
+            <span class="info-label" style="font-size: 11px; font-weight: 700; opacity: 0.5; letter-spacing: 1px; text-transform: uppercase; color: #fa0404;">WhatsApp Live Chat</span>
+            <span class="info-value" style="font-size: 15px; font-weight: 600; color: #049238;">Chat Securely Now</span>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/axenova" target="_blank" class="info-item-link instagram-channel" style="display: flex; align-items: center; text-align: left; text-decoration: none; padding: 14px 18px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(0, 212, 255, 0.1); border-radius: 12px; transition: all 0.3s ease;">
+          <span class="info-icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; margin-right: 18px; width: 42px; height: 42px; background: rgba(225, 48, 108, 0.1); border-radius: 50%;">📸</span>
+          <div class="info-text-details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px;">
+            <span class="info-label" style="font-size: 11px; font-weight: 700; opacity: 0.5; letter-spacing: 1px; text-transform: uppercase; color: #fa0404;">Instagram Profile</span>
+            <span class="info-value" style="font-size: 15px; font-weight: 600; color: #f703be;">@axenova</span>
+          </div>
+        </a>
+
+        <a href="https://facebook.com/axenova" target="_blank" class="info-item-link facebook-channel" style="display: flex; align-items: center; text-align: left; text-decoration: none; padding: 14px 18px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(0, 212, 255, 0.1); border-radius: 12px; transition: all 0.3s ease;">
+          <span class="info-icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; margin-right: 18px; width: 42px; height: 42px; background: rgba(24, 119, 242, 0.1); border-radius: 50%;">🌐</span>
+          <div class="info-text-details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px;">
+            <span class="info-label" style="font-size: 11px; font-weight: 700; opacity: 0.5; letter-spacing: 1px; text-transform: uppercase; color: #fa0404;">Facebook Workspace</span>
+            <span class="info-value" style="font-size: 15px; font-weight: 600; color: #8f6f05;">Axenova Agency</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form-panel">
+      <h3 style="margin-bottom: 25px; font-size: 22px; text-align: center;">Quick Message</h3>
+      <form onsubmit="sendWhatsApp(event, 'General Contact Form')" style="margin: 0; max-width: 100%;">
+        <input type="text" id="name" placeholder="Your Name" required style="width: 100%; box-sizing: border-box;">
+        <input type="text" id="service-input" placeholder="Selected Service (e.g. Full-Stack / Branding Project)" required style="width: 100%; box-sizing: border-box;">
+        <textarea id="details" placeholder="Briefly describe your project requirements..." required style="width: 100%; box-sizing: border-box;"></textarea>
+        <button type="submit" style="width: 100%;">Send via WhatsApp</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<section id="profile" class="profile-container" style="text-align: center; padding: 60px 20px;">
+  <div style="max-width: 600px; margin: 0 auto; background: rgba(255,255,255,0.02); padding: 40px 20px; border-radius: 16px; border: 1px solid var(--border-color); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+    <h2 style="font-size: 28px; margin-bottom: 15px;">Founder & Creative Profile</h2>
+    <p style="font-size: 15px; opacity: 0.8; line-height: 1.6; margin-bottom: 25px;">
+      Explore the dedicated workspace, past execution history, and tech-stack badges behind the system.
+    </p>
+    <a href="profile.html" class="btn" style="box-shadow: 0 6px 20px rgba(0,212,255,0.2);">Explore Full Profile</a>
+  </div>
+</section>
+
+<div class="mobile-bottom-nav">
+  <ul class="mobile-nav-list">
+    <li class="mobile-nav-item">
+      <a href="#home" class="mobile-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="mobile-nav-item">
+      <a href="#services" class="mobile-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+        <span>Services</span>
+      </a>
+    </li>
+    <li class="mobile-nav-item">
+      <a href="#about" class="mobile-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 12 10 12-4.48 12-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span>About</span>
+      </a>
+    </li>
+    <li class="mobile-nav-item">
+      <a href="#pricing" class="mobile-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        <span>Pricing</span>
+      </a>
+    </li>
+    <li class="mobile-nav-item">
+  <a href="demo-cards.html" class="mobile-nav-link">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M4 4h16v16H4z"/>
+    </svg>
+
+    <span>Demo</span>
+
+  </a>
+</li>
+    <li class="mobile-nav-item">
+      <a href="#blog" class="mobile-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="mobile-nav-item">
+      <a href="#contact" class="mobile-nav-link">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="mobile-nav-item">
+      <a href="team.html" class="mobile-nav-link highlight-profile-node">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5-4-8-4z"/></svg>
+        <span>Profile</span>
+      </a>
+    </li>
+    <li class="mobile-nav-item dynamic-theme-btn-holder">
+      <button class="theme-toggle" style="background:none; border:none; font-size:16px; cursor:pointer; padding:0;">☀️</button>
+    </li>
+  </ul>
+</div>
+
+<div id="orderModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <h2>Quick Service Inquiry</h2>
+    <p style="font-size: 14px; opacity: 0.7; margin-bottom: 20px;">Let's discuss your project criteria via WhatsApp</p>
+    <form onsubmit="sendWhatsAppModal(event)">
+      <input type="text" id="modal-name" placeholder="Your Name" required>
+      <select id="modal-service" required style="background: #111b21; font-weight: 500; color: #00d4ff; width: 100%; padding: 14px; margin-bottom: 20px; border: 1px solid rgba(0,212,255,0.2); border-radius: 8px;">
+        <option value="" disabled selected>Choose a Service</option>
+        <option value="Web Development">Web Development</option>
+        <option value="UI/UX Design">UI/UX Design</option>
+        <option value="Video Editing">Video Editing</option>
+        <option value="Starter Plan">Starter Plan</option>
+        <option value="Business Plan">Business Plan</option>
+      </select>
+      <textarea id="modal-details" placeholder="Tell us briefly about your project goals..." required></textarea>
+      <button type="submit" class="whatsapp-btn">Send to WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<div id="blogContentModal" class="modal-overlay">
+  <div class="modal-content" style="max-width: 550px;">
+    <span class="close-modal" onclick="closeBlogModal()">&times;</span>
+    <h3 id="modalBlogTitle" style="color: #00d4ff; margin-bottom: 15px; font-size: 24px; text-align: left;"></h3>
+    <p id="modalBlogBody" style="line-height: 1.7; opacity: 0.85; font-size: 15px; text-align: left; margin: 0; white-space: pre-line;"></p>
+  </div>
+</div>
+
+<div id="tuitionCardModal" class="modal-overlay">
+  <div class="modal-content" style="max-width: 500px; padding: 25px; text-align: left;">
+    <span class="close-modal" id="closeTuitionModal" style="float: right; font-size: 28px; cursor: pointer;">&times;</span>
+    <h2 style="margin-bottom: 10px; font-size: 24px; color: #f97316;">🏫 Teachers Portal Control</h2>
+    <p style="font-size: 14px; opacity: 0.7; margin-bottom: 25px;">Fill up the structure form fields below to list a custom tuition class card configuration template layout.</p>
+    
+    <form id="tuitionBuilderForm" onsubmit="handleTuitionSubmit(event)">
+      <input type="text" id="teacherName" placeholder="Teacher / Instructor Name" required style="width: 100%; box-sizing: border-box; margin-bottom: 15px; padding: 12px; background: #111b21; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 8px;">
+      <input type="text" id="courseSubject" placeholder="Course Subject Title (e.g., Python / Data Science)" required style="width: 100%; box-sizing: border-box; margin-bottom: 15px; padding: 12px; background: #111b21; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 8px;">
+      <textarea id="courseDetails" placeholder="Briefly describe the schedule, timing guidelines, and syllabus highlights..." required style="width: 100%; box-sizing: border-box; margin-bottom: 15px; padding: 12px; background: #111b21; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 8px; height: 100px; resize: none;"></textarea>
+      
+      <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+        <input type="text" id="featureOne" placeholder="Feature Perk 1 (e.g., Live Exams)" required style="flex: 1; padding: 12px; background: #111b21; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 8px;">
+      </div>
+
+      <div style="display: flex; gap: 15px; margin-bottom: 25px; align-items: center;">
+        <input type="text" id="priceCurrent" placeholder="Monthly Fees / Price (₹)" required style="flex: 1; padding: 12px; background: #111b21; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 8px;">
+        <select id="batchBadge" style="flex: 1; padding: 12px; background: #111b21; border: 1px solid rgba(255,255,255,0.1); color: #f97316; font-weight: 600; border-radius: 8px;">
+          <option value="Premium Batch">Premium Batch</option>
+          <option value="Regular Batch">Regular Batch</option>
+          <option value="Crash Course">Crash Course</option>
+        </select>
+      </div>
+
+      <button type="submit" style="width: 100%; background: linear-gradient(135deg, #f97316, #ea580c); color: #000; font-weight: 700; padding: 14px; border: none; border-radius: 8px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px;">Generate Tuition Card via WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="faq.html">FAQ</a>
+      <a href="terms.html">Terms & Conditions</a>
+    </div>
+    <p>© 2026 Axenova Agency. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+  // Sync all theme toggles
+  const themeButtons = document.querySelectorAll('.theme-toggle');
+  const activeTheme = localStorage.getItem('theme');
+  
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      document.body.classList.add('light-theme');
+      themeButtons.forEach(btn => {
+        if(btn.tagName === 'BUTTON' && btn.innerText.includes('Light')) {
+          btn.textContent = '🌙 Dark Mode';
+        } else {
+          btn.textContent = '🌙';
+        }
+      });
+    } else {
+      document.body.classList.remove('light-theme');
+      themeButtons.forEach(btn => {
+        if(btn.tagName === 'BUTTON' && btn.innerText.includes('Dark')) {
+          btn.textContent = '☀️ Light Mode';
+        } else {
+          btn.textContent = '☀️';
+        }
+      });
+    }
+  }
+
+  if (activeTheme === 'light') applyTheme('light');
+
+  themeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      let currentTheme = localStorage.getItem('theme');
+      let targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme', targetTheme);
+      applyTheme(targetTheme);
+    });
+  });
+
+  // BLOG POPUP ENGINE
+  function openBlogModal(title, contentText) {
+    document.getElementById('modalBlogTitle').innerText = title;
+    document.getElementById('modalBlogBody').innerText = contentText;
+    document.getElementById('blogContentModal').classList.add('show-modal');
+  }
+
+  function closeBlogModal() {
+    document.getElementById('blogContentModal').classList.remove('show-modal');
+  }
+
+  // ====================================================
+  // TUITION PORTAL UI CONTROLLER (OPEN/CLOSE LOGIC)
+  // ====================================================
+  const tuitionNavBtn = document.querySelector('.tuition-btn-nav');
+  const tuitionPopup = document.getElementById('tuitionCardModal');
+  const closeTuitionBtn = document.getElementById('closeTuitionModal');
+
+  if (tuitionNavBtn && tuitionPopup) {
+    tuitionNavBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      tuitionPopup.classList.add('show-modal');
+    });
+  }
+
+  if (closeTuitionBtn) {
+    closeTuitionBtn.addEventListener('click', () => {
+      tuitionPopup.classList.remove('show-modal');
+    });
+  }
+
+  // Submission handler translating structure into formatted external endpoint data strings
+  function handleTuitionSubmit(e) {
+    e.preventDefault();
+    
+    const tName = document.getElementById('teacherName').value;
+    const cSubject = document.getElementById('courseSubject').value;
+    const cDetails = document.getElementById('courseDetails').value;
+    const f1 = document.getElementById('featureOne').value;
+    const f2 = document.getElementById('featureTwo').value;
+    const pCurrent = document.getElementById('priceCurrent').value;
+    const bBadge = document.getElementById('batchBadge').value;
+
+    // Building string logic flow for WhatsApp transmission node
+    const whatsappMessage = `Hello Axenova! Ami ekta notun Tuition Card post korte chai:\n\n` +
+                            `👨‍🏫 Instructor: ${tName}\n` +
+                            `📚 Subject: ${cSubject}\n` +
+                            `📝 Details: ${cDetails}\n` +
+                            `✨ Feature 1: ${f1}\n` +
+                            `✨ Feature 2: ${f2}\n` +
+                            `💰 Price/Fees: ₹${pCurrent}\n` +
+                            `🏷️ Category: ${bBadge}`;
+
+    const encryptedURI = encodeURIComponent(whatsappMessage);
+    window.open(`https://wa.me/918759982362?text=${encryptedURI}`, '_blank');
+    
+    // Close overlay post execution routing template link
+    tuitionPopup.classList.remove('show-modal');
+    document.getElementById('tuitionBuilderForm').reset();
+  }
+
+  window.addEventListener('click', (event) => {
+    const targetModal = document.getElementById('blogContentModal');
+    if (event.target === targetModal) {
+      closeBlogModal();
+    }
+    if (event.target === tuitionPopup) {
+      tuitionPopup.classList.remove('show-modal');
+    }
+  });
+
+  // 🌟 MAINTENANCE SYSTEM ENGINE (Triggers instantly upon authorized login sequence redirection)
+  window.addEventListener('DOMContentLoaded', () => {
+    if (sessionStorage.getItem('isLoggedIn') === 'true') {
+      document.getElementById('maintenanceModal').style.display = 'flex';
+    }
+  });
+
+  // UI close event handler mapping
+  function closeMaintenanceModal() {
+    document.getElementById('maintenanceModal').style.display = 'none';
+  }
+</script>
+
+<div id="maintenanceModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); z-index: 9999; justify-content: center; align-items: center;">
+  <div style="background: #111b2d; border: 1px solid #00d4ff; border-radius: 16px; width: 90%; max-width: 420px; padding: 30px; text-align: center; color: #fff; box-shadow: 0 0 25px rgba(0, 212, 255, 0.25);">
+    <i class="fas fa-tools" style="font-size: 45px; color: #00d4ff; margin-bottom: 15px;"></i>
+    <h3 style="margin: 0 0 10px 0; font-size: 22px; font-weight: 700; color: #fff;">Under Maintenance</h3>
+    <p style="font-size: 14px; opacity: 0.8; line-height: 1.5; margin-bottom: 20px;">
+      Welcome to Axenova Network Ecosystem! Our platform is currently undergoing scheduled backend architecture optimization. Some analytical segments may remain briefly restricted while upgrades complete.
+    </p>
+    <button onclick="closeMaintenanceModal()" style="background: linear-gradient(135deg, #00d4ff, #0052d4); color: white; border: none; padding: 12px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%;">
+      Got It, Explore Site
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

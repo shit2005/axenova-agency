@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights & Journal | Axenova</title>
+  <style>
+    /* Global Reset & Theme Variables */
+    :root {
+      --bg-color: #060709;
+      --card-bg: rgba(255, 255, 255, 0.02);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.55);
+      --input-bg: rgba(255, 255, 255, 0.03);
+      --input-border: rgba(255, 255, 255, 0.08);
+      --header-grad: linear-gradient(135deg, #fff 40%, rgba(255,255,255,0.7));
+      --pricing-bg: rgba(255, 255, 255, 0.02);
+      --pricing-border: rgba(255, 255, 255, 0.06);
+      --popular-card-bg: rgba(147, 51, 234, 0.04);
+      --popular-card-border: rgba(147, 51, 234, 0.3);
+      --accent: #9333ea;
+    }
+
+    html.light-mode {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: rgba(0, 0, 0, 0.06);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --input-bg: #ffffff;
+      --input-border: rgba(0, 0, 0, 0.1);
+      --header-grad: linear-gradient(135deg, #0f172a 40%, #334155);
+      --pricing-bg: #ffffff;
+      --pricing-border: rgba(0, 0, 0, 0.06);
+      --popular-card-bg: #f5f3ff;
+      --popular-card-border: rgba(147, 51, 234, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+    
+    body {
+      background: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .section-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Back Button & Header Nav */
+    .blog-nav {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-home-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+    .back-home-btn:hover {
+      color: var(--text-main);
+    }
+
+    .logo-toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .journal-logo {
+      font-weight: 700; 
+      letter-spacing: 1px; 
+      font-size: 14px; 
+      color: #fc8c02; 
+      text-transform: uppercase;
+    }
+
+    .theme-toggle-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      padding: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      width: 34px;
+      height: 34px;
+    }
+    .theme-toggle-btn:hover {
+      border-color: rgba(147, 51, 234, 0.4);
+      background: rgba(147, 51, 234, 0.05);
+    }
+
+    /* Hero Section */
+    .blog-hero {
+      text-align: center;
+      padding: 50px 0 30px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .blog-hero h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+      background: var(--header-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: #a800f5;
+    }
+    .blog-hero p {
+      font-size: 15px;
+      color: #fc8c02;
+    }
+
+    /* Search and Filters */
+    .controls-container {
+      margin: 20px auto 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      padding: 11px 18px;
+      border-radius: 24px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: rgba(147, 51, 234, 0.4);
+      background: var(--card-bg);
+    }
+
+    .suggestion-box {
+      position: absolute;
+      top: 105%;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 1000;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      display: none;
+    }
+    .suggestion-item {
+      padding: 10px 16px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover { background: rgba(147, 51, 234, 0.08); color: var(--text-main); }
+
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .filter-tab {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: var(--text-main);
+      color: var(--bg-color);
+      border-color: var(--text-main);
+    }
+
+    /* Featured Post Area */
+    .featured-section { margin-bottom: 40px; }
+    .featured-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .featured-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #a855f7;
+      background: rgba(168, 85, 247, 0.08);
+      padding: 4px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    /* Main Blog Grid */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    .blog-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+      z-index: 1;
+      background-size: cover;
+      background-position: center;
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(147, 51, 234, 0.3);
+    }
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+    .blog-read-btn {
+      align-self: flex-start;
+      margin-top: 20px;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .blog-read-btn svg { transition: transform 0.2s ease; }
+    .blog-read-btn:hover svg { transform: translateX(3px); }
+    
+    .btn-design { border: 1px solid rgba(0, 212, 255, 0.25); color: #00d4ff; }
+    .btn-design:hover { background: #00d4ff; color: #000; }
+    
+    .btn-dev { border: 1px solid rgba(252, 203, 4, 0.25); color: rgb(252, 203, 4); }
+    .btn-dev:hover { background: rgb(252, 203, 4); color: #000; }
+    
+    .btn-tech { border: 1px solid rgba(168, 85, 247, 0.25); color: rgb(168, 85, 247); }
+    .btn-tech:hover { background: rgb(168, 85, 247); color: #fff; }
+
+    /* Theme Dynamic Core Overrides */
+    html.light-mode .blog-read-btn { color: var(--text-main) !important; border-color: var(--input-border) !important; }
+    html.light-mode .blog-read-btn svg { stroke: var(--text-main) !important; }
+    html.light-mode .blog-read-btn:hover { background: var(--text-main) !important; color: var(--bg-color) !important; }
+    html.light-mode .blog-read-btn:hover svg { stroke: var(--bg-color) !important; }
+
+    /* Pricing Section Grid */
+    .services-pricing-section { padding: 40px 0 60px; }
+    .pricing-header { text-align: center; margin-bottom: 40px; }
+    .pricing-header h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; background: var(--header-grad); -webkit-background-clip: text; background-clip: text; color: #bc33ea; }
+    .pricing-header p { color: #fc8c02; font-size: 14px; }
+    
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .pricing-card {
+      background: var(--pricing-bg); border: 1px solid var(--pricing-border);
+      border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .pricing-card:hover { transform: translateY(-4px); border-color: rgba(147, 51, 234, 0.3); }
+    .popular-card { border: 1px solid var(--popular-card-border); background: var(--popular-card-bg); }
+    .tier-badge { background: var(--input-bg); color: var(--text-main); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 16px; align-self: flex-start; }
+    .popular-badge { background: #8309f6; color: #ffffff; }
+    .pricing-card h3 { font-size: 18px; margin-bottom: 8px; font-weight: 700; color: #33e917; }
+    
+    html.light-mode .pricing-card h3 { color: #16a34a; }
+
+    .card-desc { color: #25c0f8; font-size: 13px; line-height: 1.5; margin-bottom: 20px; }
+    .price { font-size: 28px; font-weight: 700; margin-bottom: 20px; color: var(--text-main); }
+    .price span { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+    .features-list { list-style: none; padding: 0; margin-bottom: 24px; }
+    .features-list li { margin-bottom: 10px; font-size: 13px; color: #f86ec5; display: flex; align-items: center; }
+    html.light-mode .features-list li { color: #b11578; }
+    .feature-icon { color: #ffaa00; margin-right: 8px; font-weight: bold; }
+    .pricing-cta-btn { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--input-border); background: transparent; color: var(--text-main); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .pricing-cta-btn:hover { background: var(--text-main); color: var(--bg-color); }
+    .premium-btn { background: #a855f7; color: #ffffff; border: none; }
+    .premium-btn:hover { background: #9333ea; }
+
+    /* Newsletter Box */
+    .newsletter-box { background: var(--card-bg); border: 1px solid var(--card-border); padding: 36px 24px; border-radius: 16px; text-align: center; margin-bottom: 40px; }
+    .newsletter-box h3 { font-size: 22px; margin-bottom: 8px; font-weight: 700; color: #fd2c2c; }
+    .newsletter-box p { color: #fc8c02; font-size: 14px; margin-bottom: 20px; }
+    .newsletter-form { display: flex; justify-content: center; gap: 8px; max-width: 400px; margin: 0 auto; }
+    .newsletter-input { flex: 1; background: var(--input-bg); border: 1px solid var(--input-border); padding: 10px 16px; border-radius: 8px; color: var(--text-main); font-size: 13px; outline: none; }
+    .newsletter-input:focus { border-color: #a855f7; }
+    .newsletter-btn { background: var(--text-main); color: var(--bg-color); border: none; padding: 0 20px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s ease; }
+    .newsletter-btn:hover:not(:disabled) { background: #a855f7; color: #fff; }
+    .newsletter-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Modal Popup Styles */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(3, 4, 6, 0.8); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 9999; padding: 16px;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-content {
+      background: var(--bg-color); border: 1px solid var(--card-border); color: var(--text-main);
+      padding: 32px; border-radius: 14px; max-width: 500px; width: 100%; position: relative;
+      transform: scale(0.95); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-overlay.active .modal-content { transform: scale(1); }
+    .modal-close { position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: var(--text-main); font-size: 24px; cursor: pointer; opacity: 0.5; }
+    .modal-close:hover { opacity: 1; }
+    .reset-btn { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--input-border); padding: 8px 16px; border-radius: 16px; cursor: pointer; font-size: 13px; margin-top: 12px; }
+
+    /* Mobile Engine Responsive */
+    @media (max-width: 768px) {
+      .blog-hero h1 { font-size: 28px; }
+      .featured-card { grid-template-columns: 1fr; padding: 24px; gap: 16px; }
+      .featured-card h2 { font-size: 22px !important; }
+      .blog-read-btn { width: 100%; justify-content: center; }
+      .newsletter-form { flex-direction: column; width: 100%; }
+      .newsletter-btn { padding: 12px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section-container">
+    <nav class="blog-nav">
+      <a href="index.html" class="back-home-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Back
+      </a>
+
+      <div class="logo-toggle-container">
+        <div class="journal-logo">JOURNAL.</div>
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+          <span class="mode-icon">🌙</span>
+        </button>
+      </div>
+    </nav>
+
+    <header class="blog-hero">
+      <h1>Perspectives & Insights</h1>
+      <p>Explore refined insights on modern web development architecture, advanced UI/UX optimization frameworks, and tech scalability strategies.</p>
+    </header>
+
+    <div class="controls-container">
+      <div class="search-wrapper">
+        <input type="text" class="search-input" id="blogSearch" placeholder="Search articles by keywords..." autocomplete="off">
+        <div id="suggestionBox" class="suggestion-box"></div>
+      </div>
+      <div class="filter-tabs">
+        <span class="filter-tab active" data-filter="all">All Articles</span>
+        <span class="filter-tab" data-filter="design">Design</span>
+        <span class="filter-tab" data-filter="dev systems">Dev Systems</span>
+        <span class="filter-tab" data-filter="architecture">Architecture</span>
+      </div>
+    </div>
+
+    <section class="featured-section" id="featuredSection">
+      <div class="featured-card">
+        <div>
+          <span class="featured-badge">FEATURED ARTICLE</span>
+          <h2 style="font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; color: rgb(49, 46, 255);">The Future of Digital Ecosystems: What to Expect Beyond 2026</h2>
+          <p style="font-size: 14px; margin-bottom: 16px; color: #fc8c02">An analytical framework mapping out AI-native microservices, automated code compilation models, and localized edge synchronization protocols running scaling production-grade infrastructures.</p>
+          <div class="blog-meta" style="margin-top:0;">
+            <span>May 25, 2026</span>
+            <span>•</span>
+            <span>8 min read</span>
+          </div>
+        </div>
+        <div>
+          <button class="blog-read-btn btn-tech" style="padding: 12px 24px; font-size: 14px;" onclick="openBlogModalById(0)">
+            Read Full Analysis
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div class="blog-grid" id="blogGrid"></div>
+
+      <section class="services-pricing-section" id="services">
+        <div class="pricing-header">
+          <h2>Our Digital Engineering Packages</h2>
+          <p>Premium, high-performance tech solutions tailored to scale your business growth.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div>
+              <span class="tier-badge">Growth</span>
+              <h3>The Landing Page Blueprint</h3>
+              <p class="card-desc">Perfect for startups needing an ultra-fast, conversion-focused single-page digital presence.</p>
+              <div class="price">$299 <span>/ one-time</span></div>
+              <ul class="features-list">
+                <li><b class="feature-icon">✓</b> Production-Ready React Architecture</li>
+                <li><b class="feature-icon">✓</b> Next-Gen UI/UX Ergonomics</li>
+                <li><b class="feature-icon">✓</b> Aligned for 100% Mobile Responsiveness</li>
+                <li><b class="feature-icon">✓</b> Google Analytics 4 Setup Integrated</li>
+              </ul>
+            </div>
+            <button class="pricing-cta-btn" onclick="bookPackage('The Landing Page Blueprint', '$299', ['Production-Ready React Architecture', 'Next-Gen UI/UX Ergonomics', 'Aligned for 100% Mobile Responsiveness', 'Google Analytics 4 Setup Integrated'])">Click to Book</button>
+          </div>
+
+          <div class="pricing-card popular-card">
+            <div>
+              <span class="tier-badge popular-badge">Most Popular</span>
+              <h3>Elite E-Commerce Ecosystem</h3>
+              <p class="card-desc">Complete premium digital store featuring fluid interactions, optimized product grids, and checkout flows.</p>
+              <div class="price">$899 <span>/ one-time</span></div>
+              <ul class="features-list">
+                <li><b class="feature-icon">✓</b> Full-Stack Node.js & React System</li>
+                <li><b class="feature-icon">✓</b> Advanced Dynamic Product Sliders</li>
+                <li><b class="feature-icon">✓</b> Real-time Database & Secure Payment Gateway</li>
+                <li><b class="feature-icon">✓</b> Fully Automated Email Notifications</li>
+              </ul>
+            </div>
+            <button class="pricing-cta-btn premium-btn" onclick="bookPackage('Elite E-Commerce Ecosystem', '$899', ['Full-Stack Node.js & React System', 'Advanced Dynamic Product Sliders', 'Real-time Database & Secure Payment Gateway', 'Fully Automated Email Notifications'])">Click to Book</button>
+          </div>
+
+          <div class="pricing-card">
+            <div>
+              <span class="tier-badge">Enterprise</span>
+              <h3>Cross-Platform App MVP</h3>
+              <p class="card-desc">A robust Android & iOS mobile application engineered to bring your custom product ideas to life.</p>
+              <div class="price">$1499+ <span>/ custom scope</span></div>
+              <ul class="features-list">
+                <li><b class="feature-icon">✓</b> Cross-Platform Flutter Framework</li>
+                <li><b class="feature-icon">✓</b> High-Speed Firebase Database Backend</li>
+                <li><b class="feature-icon">✓</b> Real-Time User Authentication & Tracking</li>
+                <li><b class="feature-icon">✓</b> App Store & Play Store Deployment Support</li>
+              </ul>
+            </div>
+            <button class="pricing-cta-btn" onclick="bookPackage('Cross-Platform App MVP', '$1499+', ['Cross-Platform Flutter Framework', 'High-Speed Firebase Database Backend', 'Real-Time User Authentication & Tracking', 'App Store & Play Store Deployment Support'])">Click to Book</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="newsletter-box" id="newsletterBox">
+        <h3>Scale Your Digital Presence</h3>
+        <p>Get elite insights on how we build hyper-fast web systems, optimize UI/UX ergonomics, and design scalabletech architecture.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" class="newsletter-input" id="subscriberEmail" placeholder="Enter your business email" required>
+          <button type="submit" class="newsletter-btn" id="newsletterBtn">Subscribe</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="blogModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModalBtn">&times;</button>
+      <h2 id="modalTitle" style="margin-bottom: 16px; font-size: 22px; font-weight: 700;"></h2>
+      <p id="modalBody" style="opacity: 0.85; font-size: 14px; line-height: 1.6; color: var(--text-muted);"></p>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    (function() {
+        emailjs.init({ publicKey: "hR6zXF1C5Oge8v7oO" });
+    })();
+
+    const articlesData = [
+      {
+        id: 0,
+        title: "Maximizing Digital Valuation: Building High-Conversion Tech Asset Hubs",
+        description: "An executive analysis on optimizing conversion rates, leveraging cognitive product mechanics, and structuring landing pages to maximize corporate lead workflows.",
+        modalBody: "This comprehensive guide highlights tactical optimization techniques designed to transform standard enterprise codebases into hyper-performing revenue channels, ensuring zero retention drops.",
+        category: "strategy", 
+        date: "May 25, 2026",
+        readTime: "8 min read",
+        btnClass: "btn-tech",
+        tagStyle: "color: #974764; background: rgba(168, 85, 247, 0.08);",
+        titleStyle: "color: #ffffff;",            
+        descStyle: "color: #b4b9c2;", 
+        keywords: ["valuation", "conversion", "sales", "revenue", "leads", "business", "optimization", "landing page", "premium", "growth"]
+      },
+      {
+        id: 1,
+        title: "Modern UI/UX Frameworks in 2026",
+        description: "Discover how micro-interactions, dark-mode ergonomics, and immersive spatial UI design keep users hooked to digital layouts.",
+        modalBody: "Discover how micro-interactions, dark-mode ergonomics, and immersive spatial UI design keep users hooked to digital layouts using absolute modern workflows.",
+        category: "design",
+        date: "May 24, 2026",
+        readTime: "4 min read",
+        btnClass: "btn-design",
+        tagStyle: "color: #00d4ff; background: rgba(0, 212, 255, 0.08);",
+        bgImage: "ui image.jpeg",
+        keywords: ["ui", "ux", "frontend", "design", "animation", "speed", "rendering", "bad design", "look", "feel", "mobile friendly", "ergonomics"]
+      },
+      {
+        id: 2,
+        title: "Why Speed is Critical for Sales",
+        description: "Slow websites kill business conversions. Learn the core web vitals and asset optimization techniques that keep bounce rates near absolute zero.",
+        modalBody: "Slow websites kill business conversions. Optimizing asset delivery platforms reduces bounce metrics and boosts sales conversions immediately.",
+        category: "dev systems",
+        date: "May 18, 2026",
+        readTime: "5 min read",
+        btnClass: "btn-dev",
+        tagStyle: "color: rgb(252, 203, 4); background: rgba(252, 203, 4, 0.08);",
+        bgImage: "Img.02.jpeg", 
+        keywords: ["devops", "latency", "server", "web", "scalability", "automation", "fast load", "security", "hack", "speed", "sales", "bounce rate", "slow website"]
+      },
+      {
+        id: 3,
+        title: "Scaling Real-Time Tech Ecosystems",
+        description: "A deep dive into integrating real-time databases, scalable cloud architecture, and secure automated syncing for high-traffic products.",
+        modalBody: "Building a modern real-time platform requires scalable backends and robust data syncing pipelines to prevent any high-traffic system breakdown.",
+        category: "architecture",
+        date: "May 12, 2026",
+        readTime: "6 min read",
+        btnClass: "btn-tech",
+        tagStyle: "color: rgb(168, 85, 247); background: rgba(168, 85, 247, 0.08);",
+        bgImage: "ui image.jpeg", 
+        keywords: ["devops", "latency", "server", "web", "scalability", "database", "cloud", "traffic", "syncing", "real-time", "security", "hack"]
+      }
+    ];
+
+    const searchInput = document.getElementById('blogSearch');
+    const suggestionBox = document.getElementById('suggestionBox');
+    const blogGrid = document.getElementById('blogGrid');
+    const featuredSection = document.getElementById('featuredSection');
+    const newsletterBox = document.getElementById('newsletterBox');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const blogModal = document.getElementById('blogModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    let currentCategory = 'all';
+
+    function displayBlogs(blogs) {
+      if (!blogGrid) return;
+      blogGrid.innerHTML = '';
+      
+      if (blogs.length === 0) {
+        blogGrid.innerHTML = `
+          <div style="text-align: center; grid-column: 1/-1; padding: 40px 0;">
+            <p style="color: var(--text-muted); font-size: 15px;">No articles found matching your criteria.</p>
+            <button class="reset-btn" onclick="resetSearchFilters()">Reset Search</button>
+          </div>`;
+        return;
+      }
+
+      const isLight = document.documentElement.classList.contains('light-mode');
+
+      blogs.forEach(blog => {
+        const card = document.createElement('div');
+        card.className = 'blog-card';
+        
+        if (blog.bgImage) {
+          card.classList.add('has-bg');
+          if (isLight) {
+            card.style.backgroundImage = `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.93)), url('${blog.bgImage}')`;
+          } else {
+            card.style.backgroundImage = `linear-gradient(135deg, rgba(6, 7, 9, 0.96) 35%, rgba(6, 7, 9, 0.72) 100%), url('${blog.bgImage}')`;
+          }
+        } else {
+          card.classList.remove('has-bg');
+          card.style.backgroundImage = "none";
+        }
+
+        let titleColor = '';
+        let descColor = '';
+        let metaColor = '';
+
+        if (blog.bgImage) {
+          if (isLight) {
+            titleColor = "color: #0f172a !important; font-weight: 800;";
+            descColor = "color: #334155 !important; font-weight: 500;";
+            metaColor = "color: #64748b !important; font-weight: 500;";
+          } else {
+            titleColor = "color: #ffffff !important; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.6);";
+            descColor = "color: #cbd5e1 !important; font-weight: 400; text-shadow: 0 1px 3px rgba(0,0,0,0.5);";
+            metaColor = "color: #94a3b8 !important;";
+          }
+        } else {
+          if (isLight) {
+            titleColor = "color: #0f172a !important;";
+            descColor = "color: #475569 !important;";
+            metaColor = "color: #64748b !important;";
+          } else {
+            titleColor = "color: #ffffff !important;";
+            descColor = "color: rgba(255, 255, 255, 0.55) !important;";
+            metaColor = "color: rgba(255, 255, 255, 0.4) !important;";
+          }
+        }
+
+        card.innerHTML = `
+          <div style="position: relative; z-index: 2;">
+            <span style="font-size: 10px; font-weight: 700; ${blog.tagStyle} padding: 4px 10px; border-radius: 12px; letter-spacing: 0.5px;">${blog.category.toUpperCase()}</span>
+            <h3 style="margin-top: 16px; font-size: 18px; line-height: 1.4; ${titleColor}">${blog.title}</h3>
+            <p style="font-size: 13px; margin-top: 8px; line-height: 1.5; ${descColor}">${blog.description}</p>
+            <div class="blog-meta" style="${metaColor}"><span>${blog.date}</span><span>•</span><span>${blog.readTime}</span></div>
+          </div>
+          <button class="blog-read-btn ${blog.btnClass}" style="position: relative; z-index: 2;" onclick="openBlogModalById(${blog.id})">
+            Click <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        `;
+        blogGrid.appendChild(card);
+      });
+    }
+
+    window.resetSearchFilters = function() {
+      searchInput.value = '';
+      currentCategory = 'all';
+      filterTabs.forEach(t => t.classList.remove('active'));
+      document.querySelector('[data-filter="all"]').classList.add('active');
+      performSearch();
+    }
+
+    function performSearch() {
+      const query = searchInput.value.toLowerCase().trim();
+
+      if (currentCategory !== 'all' || query !== '') {
+        featuredSection.style.display = 'none';
+        newsletterBox.style.display = 'none';
+        
+        const filtered = articlesData.filter(blog => {
+          const matchesCategory = (currentCategory === 'all' || blog.category === currentCategory);
+          const matchesQuery = !query || 
+            blog.title.toLowerCase().includes(query) ||
+            blog.description.toLowerCase().includes(query) ||
+            blog.keywords.some(kw => kw.includes(query));
+          return matchesCategory && matchesQuery;
+        });
+        displayBlogs(filtered);
+      } else {
+        featuredSection.style.display = 'block';
+        newsletterBox.style.display = 'block';
+        
+        const homeGridArticles = articlesData.filter(item => item.id !== 0);
+        displayBlogs(homeGridArticles);
+      }
+    }
+    function showSuggestions() {
+      const query = searchInput.value.toLowerCase().trim();
+      if (!query) {
+        suggestionBox.style.display = 'none';
+        return;
+      }
+
+      const suggestions = [];
+      articlesData.forEach(blog => {
+        if (blog.title.toLowerCase().includes(query) && !suggestions.includes(blog.title)) {
+          suggestions.push(blog.title);
+        }
+        blog.keywords.forEach(kw => {
+          if (kw.includes(query) && !suggestions.includes(kw)) {
+            suggestions.push(kw);
+          }
+        });
+      });
+
+      if (suggestions.length > 0) {
+        suggestionBox.innerHTML = suggestions.slice(0, 5)
+          .map(item => `<div class="suggestion-item">${item}</div>`).join('');
+        suggestionBox.style.display = 'block';
+      } else {
+        suggestionBox.style.display = 'none';
+      }
+    }
+
+    window.openBlogModalById = function(id) {
+      const targetBlog = articlesData.find(item => item.id === id);
+      if(targetBlog) {
+        document.getElementById('modalTitle').innerText = targetBlog.title;
+        document.getElementById('modalBody').innerText = targetBlog.modalBody;
+        blogModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeBlogModal() {
+      blogModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // 🚀 AXENOVA PACKAGE BOOKING WHATSAPP AUTOROUTING ENGINE
+    function bookPackage(packageName, packagePrice, featuresArray) {
+      let featuresList = "";
+      featuresArray.forEach(feature => {
+        featuresList += `   • ${feature}\n`;
+      });
+
+      const corporateMessage = `Hello Axenova! I would like to book a service package project portfolio:\n\n` +
+                               `📦 Package: ${packageName}\n` +
+                               `💰 Investment Price: ${packagePrice} / one-time\n\n` +
+                               `📋 Package Core Features Included:\n${featuresList}\n` +
+                               `Please review this service baseline validation registry so we can safely initiate our structural onboarding briefing conversation. Thank you!`;
+
+      const secureURI = encodeURIComponent(corporateMessage);
+      window.open(`https://wa.me/918759982362?text=${secureURI}`, '_blank');
+    }
+
+    // EVENT LISTENERS
+    searchInput.addEventListener('input', () => {
+      showSuggestions();
+      performSearch();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault(); 
+        suggestionBox.style.display = 'none';
+        performSearch();
+        searchInput.blur();
+      }
+    });
+
+    suggestionBox.addEventListener('click', (e) => {
+      if (e.target.classList.contains('suggestion-item')) {
+        searchInput.value = e.target.textContent;
+        suggestionBox.style.display = 'none';
+        performSearch();
+      }
+    });
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentCategory = tab.getAttribute('data-filter');
+        performSearch();
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeBlogModal);
+    blogModal.addEventListener('click', (e) => {
+      if(e.target === blogModal) closeBlogModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && blogModal.classList.contains('active')) closeBlogModal();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target !== searchInput) {
+        suggestionBox.style.display = 'none';
+      }
+    });
+
+    // NEWSLETTER HANDLER
+    document.getElementById('newsletterForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const email = document.getElementById('subscriberEmail').value;
+      const subscribeBtn = document.getElementById('newsletterBtn');
+      
+      subscribeBtn.innerText = "Subscribing...";
+      subscribeBtn.disabled = true;
+
+      emailjs.send("service_f93urmw", "template_g3tlisi", {
+          subscriber_email: email
+      })
+      .then(() => {
+          alert(`Success! ${email} has been subscribed to Axenova Journal.`);
+          this.reset();
+      })
+      .catch((error) => {
+          alert("Oops! Something went wrong with the subscription pipeline. Please try again.");
+          console.error('EmailJS Error Log:', error);
+      })
+      .finally(() => {
+          subscribeBtn.innerText = "Subscribe";
+          subscribeBtn.disabled = false;
+      });
+    });
+
+    // Initial Render
+    displayBlogs(articlesData);
+
+    // THEME TOGGLE ENGINE
+    document.addEventListener('DOMContentLoaded', () => {
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const modeIcon = themeToggleBtn ? themeToggleBtn.querySelector('.mode-icon') : null;
+
+      if (!themeToggleBtn) return;
+
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+        if (modeIcon) modeIcon.textContent = '☀️';
+        displayBlogs(articlesData);
+      } else {
+        document.documentElement.classList.remove('light-mode');
+        if (modeIcon) modeIcon.textContent = '🌙';
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isLightMode = document.documentElement.classList.toggle('light-mode');
+        
+        if (isLightMode) {
+          localStorage.setItem('theme', 'light');
+          if (modeIcon) modeIcon.textContent = '☀️';
+        } else {
+          localStorage.setItem('theme', 'dark');
+          if (modeIcon) modeIcon.textContent = '🌙';
+        }
+        
+        performSearch();
+      });
+    });
+  </script>
+</body>
+</html>

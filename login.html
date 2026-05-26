@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication | Axenova Agency</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: var(--bg-main);
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 400px;
+      padding: 40px 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .auth-header h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--text-main) 50%, #00d4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-header p {
+      margin: 5px 0 0 0;
+      font-size: 14px;
+      opacity: 0.6;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      padding: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: 0.3s;
+    }
+
+    .tab-btn.active {
+      opacity: 1;
+      color: #00d4ff;
+      border-bottom: 2px solid #00d4ff;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .input-field {
+      position: relative;
+    }
+
+    .input-field i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.5;
+    }
+
+    .input-field input {
+      width: 100%;
+      padding: 12px 12px 12px 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-alt);
+      color: var(--text-main);
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #00d4ff, #0052d4);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+    }
+
+    /* Modal OTP styling CSS overlay */
+    .otp-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      justify-content: center; align-items: center;
+    }
+    .timer-text { font-size: 13px; color: #ff5252; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>AXENOVA</h2>
+        <p id="authSubtitle">Welcome back! Please login.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <form class="auth-form" onsubmit="handleAuth(event)">
+        <div class="input-group" id="nameGroup" style="display: none;">
+          <label for="authName">Full Name</label>
+          <div class="input-field">
+            <i class="fas fa-user"></i>
+            <input type="text" id="authName" placeholder="Alex Morgan">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label id="identityLabel" for="authEmail">Email Address</label>
+          <div class="input-field">
+            <i id="identityIcon" class="fas fa-envelope"></i>
+            <input type="text" id="authEmail" placeholder="name@example.com" required>
+          </div>
+        </div>
+
+        <div class="input-group" id="phoneGroup" style="display: none;">
+          <label for="authPhone">Mobile Number</label>
+          <div class="input-field">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="authPhone" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="authPassword">Password</label>
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="authPassword" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" class="auth-btn" id="submitBtn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OTP Verification PopUp Modal Window Layout -->
+  <div class="otp-overlay" id="otpOverlay">
+    <div class="auth-card" style="position: relative;">
+      <div class="auth-header">
+        <h2>Verify Phone OTP</h2>
+        <p>A verification code has been simulated to your mobile number.</p>
+      </div>
+      <div class="auth-form">
+        <div class="input-group">
+          <label for="otpCode">Enter 6-Digit OTP</label>
+          <div class="input-field">
+            <i class="fas fa-key"></i>
+            <input type="text" id="otpCode" placeholder="X-X-X-X-X-X" maxlength="6">
+          </div>
+        </div>
+        <div class="timer-text" id="timerBox">Time Remaining: 120s</div>
+        <button class="auth-btn" onclick="confirmMobileOTP()">Verify & Register</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Core SDK Links -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <script>
+  // ⚠️ TODO: Tomar original Project Settings -> Your Apps configuration data ekhane boshau!
+  const firebaseConfig = {
+    apiKey: "AIzaSyAuxF7I_jpa-t8WhhLB80RfQWWoNFLb1Hk",
+    authDomain: "axenova-agency.firebaseapp.com",
+    projectId: "axenova-agency",
+    storageBucket: "axenova-agency.firebasestorage.app",
+    messagingSenderId: "142873203440",
+    appId: "1:142873203440:web:eb93b3a2e6ccc18437e835",
+    measurementId: "G-E358R0SN8J"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  let currentMode = 'login';
+  let generatedOTP = "082094"; // Default standard simulated code block bypass verification
+  let countdownTimer;
+  let tempSignupData = {};
+
+  function switchTab(mode) {
+    currentMode = mode;
+    const nameGroup = document.getElementById('nameGroup');
+    const phoneGroup = document.getElementById('phoneGroup');
+    const submitBtn = document.getElementById('submitBtn');
+    const subtitle = document.getElementById('authSubtitle');
+    const identityLabel = document.getElementById('identityLabel');
+    const identityIcon = document.getElementById('identityIcon');
+    const authEmail = document.getElementById('authEmail');
+    
+    document.getElementById('loginTab').classList.toggle('active', mode === 'login');
+    document.getElementById('signupTab').classList.toggle('active', mode === 'signup');
+
+    if (mode === 'signup') {
+      nameGroup.style.display = 'flex';
+      phoneGroup.style.display = 'flex';
+      identityLabel.innerText = "Email Address";
+      identityIcon.className = "fas fa-envelope";
+      authEmail.placeholder = "name@example.com";
+      submitBtn.innerText = 'Create Account';
+      subtitle.innerText = 'Join Axenova network ecosystem.';
+    } else {
+      nameGroup.style.display = 'none';
+      phoneGroup.style.display = 'none';
+      identityLabel.innerText = "Email or Mobile Number";
+      identityIcon.className = "fas fa-user-shield";
+      authEmail.placeholder = "Email or phone number";
+      submitBtn.innerText = 'Sign In';
+      subtitle.innerText = 'Welcome back! Please login.';
+    }
+  }
+
+  function handleAuth(e) {
+    e.preventDefault();
+    
+    const identityInput = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+    const name = document.getElementById('authName').value.trim() || 'Client User';
+    const phone = document.getElementById('authPhone').value.trim();
+
+    if (currentMode === 'signup') {
+      if(!phone) { alert("Please provide a valid Mobile Number!"); return; }
+      
+      // Target signup cache payload temporarily before OTP success match mapping
+      tempSignupData = { name, email: identityInput, password, phone };
+
+      // Open OTP System Popup Modal Layout
+      document.getElementById('otpOverlay').style.display = 'flex';
+      startOTPCountdown();
+      alert("Simulated Verification OTP sent! Use default verification key: 082094");
+      
+    } else {
+      // 🌟 SECURE MULTI-FIELD ROUTING (Check if login string represents email or telephone array mapping)
+      if (identityInput.includes('@')) {
+        // Direct email execution pipeline route straight match
+        executeCloudLogin(identityInput, password);
+      } else {
+        // Cross reference system search database map checking for unique phone strings record matching array
+        db.collection("users_profile").where("phone", "==", identityInput).get()
+          .then((snapshot) => {
+            if (!snapshot.empty) {
+              const userEmailFound = snapshot.docs[0].data().email;
+              executeCloudLogin(userEmailFound, password);
+            } else {
+              alert("❌ Record Error: Mobile number not registered under any user portfolio registry profile.");
+            }
+          })
+          .catch(err => alert("Database Search Trace Error: " + err.message));
+      }
+    }
+  }
+
+  function startOTPCountdown() {
+    let secondsLeft = 120;
+    const timerBox = document.getElementById('timerBox');
+    timerBox.innerText = `Time Remaining: ${secondsLeft}s`;
+    
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(() => {
+      secondsLeft--;
+      timerBox.innerText = `Time Remaining: ${secondsLeft}s`;
+      if(secondsLeft <= 0) {
+        clearInterval(countdownTimer);
+        alert("⏱️ OTP Expired! 120 seconds verification window exceeded. Please retry signup sequence.");
+        document.getElementById('otpOverlay').style.display = 'none';
+      }
+    }, 1000);
+  }
+
+  function confirmMobileOTP() {
+    const inputOTP = document.getElementById('otpCode').value.trim();
+    if (inputOTP !== generatedOTP) { alert("❌ Invalid Verification OTP code!"); return; }
+
+    // Success code verification matched clear tracking context array timer
+    clearInterval(countdownTimer);
+    document.getElementById('otpOverlay').style.display = 'none';
+
+    // Commit dynamic data execution registry straight into Central Firebase cloud pipeline map
+    firebase.auth().createUserWithEmailAndPassword(tempSignupData.email, tempSignupData.password)
+      .then((userCredential) => {
+        return db.collection("users_profile").doc(userCredential.user.uid).set({
+          name: tempSignupData.name,
+          email: tempSignupData.email,
+          phone: tempSignupData.phone,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      })
+      .then(() => {
+        alert("✅ Universal Cloud Registration Complete! Jekono phone theke input mobile or email diye khola jabey.");
+        switchTab('login');
+      })
+      .catch(err => alert("Cloud Sign up error: " + err.message));
+  }
+
+  function executeCloudLogin(email, password) {
+    firebase.auth().signInWithEmailAndPassword(email, password)
+      .then((userCredential) => {
+        sessionStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('storedClientEmail', email);
+        return db.collection("users_profile").doc(userCredential.user.uid).get();
+      })
+      .then((doc) => {
+        if (doc.exists) { localStorage.setItem('storedClientName', doc.data().name); }
+        alert("🚀 Login Successful! Welcome back.");
+        window.location.href = "index.html";
+      })
+      .catch(err => alert("❌ Invalid Password or Configuration authentication failure: " + err.message));
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-theme'); }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Core Team | Axenova Agency</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #7b9aed;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --neon-cyan: #00d4ff;
+      --neon-magenta: #ff3366;
+      --neon-gold: #fccb04;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 60px 20px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-header {
+      text-align: center;
+      margin-bottom: 60px;
+      color: #fccb04;
+    }
+
+    .team-header h1 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      color: aqua;
+    }
+
+    .team-header p {
+      font-size: 16px;
+      opacity: 0.7;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.5;
+      color: rgb(252, 190, 3);
+    }
+
+    /* Core Layout Dynamic Grid */
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    /* High-Fidelity Glassmorphic Card Setup */
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 35px 25px;
+      flex: 1;
+      min-width: 280px;
+      max-width: 360px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Circular Frame Setup with True Focus Borders */
+    .avatar-wrapper {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin-bottom: 25px;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Individual Custom Color Schemes per Member */
+    .card-one .avatar-wrapper img { border: 3px solid var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 212, 255, 0.4); }
+    .card-two .avatar-wrapper img { border: 3px solid var(--neon-magenta); box-shadow: 0 0 15px rgba(255, 51, 66, 0.4); }
+    .card-three .avatar-wrapper img { border: 3px solid var(--neon-gold); box-shadow: 0 0 15px rgba(252, 203, 4, 0.4); }
+
+    .member-card h2 {
+      font-size: 22px;
+      margin: 0 0 10px 0;
+      font-weight: 600;
+      color: rgb(248, 82, 5);
+    }
+
+    .member-role {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .card-one .member-role { color: var(--neon-cyan); }
+    .card-two .member-role { color: var(--neon-magenta); }
+    .card-three .member-role { color: var(--neon-gold); }
+
+    .member-desc {
+      font-size: 14px;
+      opacity: 0.8;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    /* Profile Button Specific Realignment Layout */
+    .view-profile-cta {
+      display: block;
+      width: 100%;
+      padding: 11px 0;
+      margin-bottom: 25px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .card-one .view-profile-cta {
+      border: 2px solid var(--neon-cyan);
+      color: #fff;
+      background: transparent;
+    }
+    .card-one .view-profile-cta:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    }
+
+    .card-two .view-profile-cta {
+      border: 2px solid var(--neon-magenta);
+      color: #fff;
+      background: transparent;
+    }
+    .card-two .view-profile-cta:hover {
+      background: var(--neon-magenta);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(255, 51, 66, 0.4);
+    }
+
+    .card-three .view-profile-cta {
+      border: 2px solid var(--neon-gold);
+      color: #fff;
+      background: transparent;
+    }
+    .card-three .view-profile-cta:hover {
+      background: var(--neon-gold);
+      color: #000;
+      box-shadow: 0 0 15px rgba(252, 203, 4, 0.4);
+    }
+
+    /* Vector Icon Cluster Elements */
+    .social-icons-cluster {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .social-icons-cluster a {
+      color: #ffffff;
+      font-size: 18px;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icons-cluster a:hover {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+    
+    .card-one .social-icons-cluster a:hover { color: var(--neon-cyan); }
+    .card-two .social-icons-cluster a:hover { color: var(--neon-magenta); }
+    .card-three .social-icons-cluster a:hover { color: var(--neon-gold); }
+
+    /* Project Cards Area Integration */
+    .execution-section {
+      width: 100%;
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 25px;
+    }
+
+    .execution-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      opacity: 0.5;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .project-card h4 {
+      font-size: 15px;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+      color: darkmagenta;
+    }
+
+    .project-card p {
+      font-size: 12px;
+      opacity: 0.6;
+      line-height: 1.5;
+      margin: 0 0 15px 0;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      opacity: 0.5;
+      margin-bottom: 15px;
+    }
+
+    .project-meta span i {
+      margin-right: 4px;
+    }
+
+    .click-btn {
+      display: block;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .click-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .back-home-container {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 51, 102, 0.15));
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.03);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="team-header">
+    <h1>Meet Our Core Team</h1>
+    <p>The engineers, designers, and creators executing your digital infrastructure.</p>
+  </div>
+
+  <div class="team-grid">
+
+    <div class="member-card card-one">
+      <div class="avatar-wrapper">
+        <img src="sourav.jpg" alt="Member One">
+      </div>
+      <h2>Member One</h2>
+      <div class="member-role">Lead Full-Stack Developer</div>
+      <p class="member-desc">
+        Computer Science Engineering student specializing in scalable modern web frameworks, clean structural algorithms, and robust cloud configurations.
+      </p>
+      
+      <a href="member_one.html" class="view-profile-cta">View Profile</a>
+      
+      <div class="social-icons-cluster">
+        <a href="https://wa.me/918759982362?text=$" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/sourav_shit.2005" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/1CtZmjzty8/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/in/sourav-shit-8a88a2328" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/shit2005" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+
+      <div class="execution-section">
+        <div class="execution-title">🚀 Featured Executions</div>
+        <div class="project-card">
+          <h4>ToolBee Pro</h4>
+          <p>A cloud-optimized web ecosystem engineered with reactive UI components, robust backend architectures, and secure data pipelines.</p>
+          <div class="project-meta">
+            <span><i class="far fa-heart"></i> 26k</span>
+            <span><i class="far fa-comment"></i> 6.3k</span>
+            <span><i class="far fa-share-square"></i> Share</span>
+          </div>
+          <a href="https://toolbee-proversion.netlify.app/" class="click-btn">Click</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="member-card card-two">
+      <div class="avatar-wrapper">
+        <img src="rohan.jpg" alt="Member Two">
+      </div>
+      <h2>Member Two</h2>
+      <div class="member-role">UI/UX & Creative Director</div>
+      <p class="member-desc">
+        Specialist in prototyping design frameworks, micro-interactions, dark-mode ergonomics, and custom high-converting visual branding.
+      </p>
+      
+      <a href="member_two.html" class="view-profile-cta">View Profile</a>
+      
+      <div class="social-icons-cluster">
+        <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+
+      <div class="execution-section">
+        <div class="execution-title">🎨 Featured Executions</div>
+        <div class="project-card">
+          <h4>Axenova Concept UI</h4>
+          <p>Figma prototypes and micro-interaction blueprints mapping optimal user retention scales perfectly.</p>
+          <div class="project-meta">
+            <span><i class="far fa-heart"></i> 12k</span>
+            <span><i class="far fa-comment"></i> 2.1k</span>
+            <span><i class="far fa-share-square"></i> Share</span>
+          </div>
+          <a href="#" class="click-btn">Click</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="member-card card-three">
+      <div class="avatar-wrapper">
+        <img src="soumya.jpg" alt="Member Three">
+      </div>
+      <h2>Member Three</h2>
+      <div class="member-role">Cinematic Editor & Media Strategist</div>
+      <p class="member-desc">
+        Expert in advanced pacing arrays, sound design matrices, color grading timelines, and optimization systems for digital retention ads.
+      </p>
+      
+      <a href="member_three.html" class="view-profile-cta">View Profile</a>
+      
+      <div class="social-icons-cluster">
+        <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+
+      <div class="execution-section">
+        <div class="execution-title">🎬 Featured Executions</div>
+        <div class="project-card">
+          <h4>Automotive 3D Reel Spec</h4>
+          <p>Custom pacing arrays, precise clip timing setups, and high-retention audio hook integration structures.</p>
+          <div class="project-meta">
+            <span><i class="far fa-heart"></i> 42k</span>
+            <span><i class="far fa-comment"></i> 9.8k</span>
+            <span><i class="far fa-share-square"></i> Share</span>
+          </div>
+          <a href="#" class="click-btn">Click</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="back-home-container">
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Back to Agency Space</a>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Packages | Axenova</title>
+  <link rel="stylesheet" href="style.css"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background-color: #0f1015;
+      background-image: radial-gradient(circle at 50% 10%, rgba(252, 203, 4, 0.08), transparent 50%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 40px 20px;
+      box-sizing: border-box;
+    }
+    .services-container { max-width: 1200px; margin: 0 auto; }
+    .services-nav { margin-bottom: 50px; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px; color: #ffffff; text-decoration: none;
+      font-size: 14px; font-weight: 600; opacity: 0.7; transition: all 0.3s ease; padding: 8px 16px;
+      border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03);
+    }
+    .back-btn:hover { opacity: 1; border-color: #fccb04; box-shadow: 0 0 15px rgba(252, 203, 4, 0.2); transform: translateX(-3px); }
+    .services-header { text-align: center; margin-bottom: 60px; }
+    .services-header h1 { font-size: 36px; color: #fccb04; margin: 0 0 12px 0; letter-spacing: 1px; }
+    .services-header p { color: rgba(255, 255, 255, 0.6); font-size: 16px; max-width: 600px; margin: 0 auto; }
+    .packages-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-top: 40px; }
+    .package-card {
+      flex: 1; min-width: 280px; max-width: 340px; background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; padding: 35px 25px;
+      position: relative; transition: all 0.3s ease; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .package-card:hover { border-color: #fccb04; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(252, 203, 4, 0.15); }
+    .package-badge { position: absolute; top: 15px; right: 15px; background: rgba(252, 203, 4, 0.15); color: #fccb04; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .package-card h3 { font-size: 22px; margin: 0 0 15px 0; color: #ffffff; }
+    .price { font-size: 34px; font-weight: 700; color: #fccb04; margin-bottom: 20px; }
+    .price span { font-size: 13px; color: rgba(255, 255, 255, 0.4); font-weight: 400; }
+    .package-card p { font-size: 14px; color: rgba(255, 255, 255, 0.7); line-height: 1.6; margin-bottom: 25px; height: 80px; }
+    .pack-features { list-style: none; padding: 0; margin: 0 0 35px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 20px; }
+    .pack-features li { font-size: 13.5px; color: rgba(255, 255, 255, 0.85); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .pack-features li i { color: #2ed573; }
+    .pack-cta-btn { display: block; text-align: center; padding: 14px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.15); color: #ffffff; font-weight: 700; font-size: 13px; text-decoration: none; border-radius: 8px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; }
+    .package-card:hover .pack-cta-btn { background: linear-gradient(135deg, #fccb04, #ffa200); color: #0f1015; border-color: transparent; box-shadow: 0 5px 15px rgba(252, 203, 4, 0.25); }
+  </style>
+</head>
+<body>
+
+<div class="services-container">
+  <div class="services-nav">
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+  </div>
+
+  <header class="services-header">
+    <h1>Explore Our Ecosystem</h1>
+    <p>We craft high-performance, premium, and completely professional websites tailored to your brand. Explore our specialized development packages below.</p>
+  </header>
+
+  <div class="packages-grid">
+    <div class="package-card">
+      <div class="package-badge">Popular</div>
+      <h3>Surprise & Wishes Pack</h3>
+      <div class="price">₹1,699 <span>/ fixed</span></div>
+      <p>Perfect for Birthday, Anniversary, or Romantic Proposals. Equipped with dynamic music integration, customized image sliders, and secure countdown timers.</p>
+      <ul class="pack-features">
+        <li><i class="fas fa-check"></i> Audio & Track Staging</li>
+        <li><i class="fas fa-check"></i> Animated Sliders & Micro-effects</li>
+        <li><i class="fas fa-check"></i> 100% Mobile Responsive Layout</li>
+      </ul>
+      <a href="#" class="pack-cta-btn" data-package="Surprise & Wishes Pack (₹1,499)">Order Now</a>
+    </div>
+
+    <div class="package-card">
+      <h3>Photography / Portfolio</h3>
+      <div class="price">₹2,799 <span>/ fixed</span></div>
+      <p>Engineered for creators, photographers, and freelancers. High-fidelity glassmorphic cards optimized for rich visual presentations.</p>
+      <ul class="pack-features">
+        <li><i class="fas fa-check"></i> Image Lightbox & Filter Systems</li>
+        <li><i class="fas fa-check"></i> Custom Contact Form Modules</li>
+        <li><i class="fas fa-check"></i> Full SEO Optimization Metadata</li>
+      </ul>
+      <a href="#" class="pack-cta-btn" data-package="Photography / Portfolio (₹3,499)">Order Now</a>
+    </div>
+
+    <div class="package-card">
+      <h3>Personal Blog Feed</h3>
+      <div class="price">₹3,999 <span>/ fixed</span></div>
+      <p>Clean system structures designed for modern writers and influencers. Supports super-fast page loading and reading ergonomics.</p>
+      <ul class="pack-features">
+        <li><i class="fas fa-check"></i> Markdown Post Render Architecture</li>
+        <li><i class="fas fa-check"></i> Newsletter Feed Nodes</li>
+        <li><i class="fas fa-check"></i> Dynamic Category Tagging Matrix</li>
+      </ul>
+      <a href="#" class="pack-cta-btn" data-package="Personal Blog Feed (₹4,999)">Order Now</a>
+    </div>
+
+    <div class="package-card">
+      <h3>Business / Agency Hub</h3>
+      <div class="price">₹7,999 <span>/ fixed</span></div>
+      <p>A corporate enterprise website infrastructure. Equipped with responsive navigation nodes, async secure processing, and tracking tools.</p>
+      <ul class="pack-features">
+        <li><i class="fas fa-check"></i> Google Analytics 4 Setup</li>
+        <li><i class="fas fa-check"></i> Advanced Form Database Pipelines</li>
+        <li><i class="fas fa-check"></i> Enterprise Domain Mapping Support</li>
+      </ul>
+      <a href="#" class="pack-cta-btn" data-package="Business / Agency Hub (₹7,999)">Order Now</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.pack-cta-btn').forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault(); // পেজ রিলোড বন্ধ করবে
+      
+      // আপনার হোয়াটসঅ্যাপ নম্বর (দেশের কোড সহ)
+      const myWhatsAppNumber = "918759982362"; 
+      
+      // বাটন থেকে প্যাকেজের নাম নেওয়া হচ্ছে
+      const packageName = this.getAttribute('data-package');
+      
+      // সম্পূর্ণ মেসেজ ফরম্যাট (কোনো কাটাকুটি ছাড়া)
+      const textMessage = `*🔥 NEW ORDER INBOUND - AXENOVA*%0A%0A` +
+                          `Hello Axenova Team,%0A` +
+                          `I am interested in your services and would like to order the following bundle:%0A%0A` +
+                          `*Selected Package:* ${packageName}%0A%0A` +
+                          `Please let me know the next steps to initialize the development pipeline.`;
+      
+      // ফাইনাল ইউআরএল জেনারেট
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=${myWhatsAppNumber}&text=${textMessage}`;
+      
+      // নতুন ট্যাবে হোয়াটসঅ্যাপ ওপেন করা
+      window.open(whatsappUrl, '_blank');
+    });
+  });
+</script>
+
+</body>
+</html>

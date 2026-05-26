@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axenova Premium Tuition Posters</title>
+
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#050b12;
+color:#fff;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:rgba(0,212,255,0.08);
+filter:blur(120px);
+border-radius:50%;
+top:-150px;
+left:-100px;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:rgba(249,115,22,0.08);
+filter:blur(120px);
+border-radius:50%;
+bottom:-150px;
+right:-100px;
+z-index:-1;
+}
+
+.header{
+padding:40px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.logo{
+font-size:38px;
+font-weight:800;
+letter-spacing:2px;
+color:#ff7700;
+}
+
+.back-btn{
+text-decoration:none;
+color:#fff;
+padding:14px 22px;
+border-radius:14px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+.back-btn:hover{
+border-color:#00d4ff;
+color:#00d4ff;
+}
+
+.hero{
+text-align:center;
+padding:30px 20px 70px;
+max-width:900px;
+margin:auto;
+}
+
+.hero h1{
+font-size:58px;
+margin-bottom:20px;
+background:linear-gradient(90deg,#f97316);
+-webkit-background-clip:text;
+background-clip: text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+opacity:0.7;
+line-height:1.8;
+font-size:16px;
+}
+
+.grid{
+width:92%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:35px;
+padding-bottom:100px;
+}
+
+.poster{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:28px;
+overflow:hidden;
+transition:0.4s ease;
+backdrop-filter:blur(12px);
+}
+
+.poster:hover{
+transform:translateY(-10px) scale(1.02);
+border-color:#ff00c8;
+box-shadow:0 25px 50px rgba(0,212,255,0.18);
+}
+
+.poster img{
+width:100%;
+height:420px;
+object-fit:cover;
+display:block;
+}
+
+.poster-content{
+padding:24px;
+}
+
+.poster-number{
+display:inline-block;
+padding:8px 14px;
+border-radius:30px;
+background:#f97316;
+color:#000;
+font-size:12px;
+font-weight:800;
+margin-bottom:16px;
+}
+
+.poster h2{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.poster p{
+opacity:0.7;
+line-height:1.7;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.choose-btn{
+width:100%;
+padding:16px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,#ff00fb);
+color:#fff;
+font-weight:800;
+cursor:pointer;
+font-size:15px;
+transition:0.3s;
+}
+
+.choose-btn:hover{
+transform:scale(1.02);
+}
+
+.footer{
+text-align:center;
+padding:40px 20px;
+opacity:0.5;
+font-size:14px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.poster img{
+height:380px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo">AXENOVA</div>
+<a href="index.html" class="back-btn">←</a>
+</div>
+
+<section class="hero">
+<h1>Premium Tuition Poster Gallery</h1>
+<p>
+Choose modern social media tuition advertisement posters, coaching banners,
+promotional education cards and premium course layouts.
+</p>
+</section>
+
+<div class="grid">
+
+<!-- FEATURED PREMIUM SHOWCASE -->
+
+<div class="poster" style="border:2px solid rgba(0,212,255,0.35); box-shadow:0 20px 45px rgba(0,212,255,0.12);">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">FEATURED #01</div>
+<h2>Ultra Premium Coding Poster</h2>
+<p>Futuristic social media tuition advertisement with premium cinematic layout and neon education branding.</p>
+<button class="choose-btn" onclick="chooseCard('FEATURED #01')">Choose This Design</button>
+</div>
+</div>
+
+<div class="poster" style="border:2px solid rgba(249,115,22,0.35); box-shadow:0 20px 45px rgba(249,115,22,0.12);">
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">FEATURED #02</div>
+<h2>Premium Mathematics Coaching Ad</h2>
+<p>High-converting coaching banner design for Instagram, Facebook and WhatsApp promotions.</p>
+<button class="choose-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);" onclick="chooseCard('FEATURED #02')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 1 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #01</div>
+<h2>Modern Coding Tuition</h2>
+<p>Instagram style premium coding class advertisement poster.</p>
+<button class="choose-btn" onclick="chooseCard('CARD #01')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #02</div>
+<h2>Board Exam Coaching</h2>
+<p>Professional mathematics coaching banner layout for social media.</p>
+<button class="choose-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);"  onclick="chooseCard('CARD #02')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #03</div>
+<h2>Science Tuition Promo</h2>
+<p>Creative science batch promotional tuition advertisement.</p>
+<button class="choose-btn" onclick="chooseCard('CARD #03')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #04</div>
+<h2>English Spoken Course</h2>
+<p>Elegant spoken English social media poster template.</p>
+<button class="choose-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);"  onclick="chooseCard('CARD #04')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #05</div>
+<h2>Computer Institute Ad</h2>
+<p>Professional institute promotional banner for Facebook and Instagram.</p>
+<button class="choose-btn" onclick="chooseCard('CARD #05')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #06</div>
+<h2>Premium Tuition Batch</h2>
+<p>Luxury dark-mode coaching advertisement poster design.</p>
+<button class="choose-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);"  onclick="chooseCard('CARD #06')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #07</div>
+<h2>Physics Masterclass</h2>
+<p>Trending physics tuition poster with modern cinematic UI.</p>
+<button class="choose-btn" onclick="chooseCard('CARD #07')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #08</div>
+<h2>Online Class Promotion</h2>
+<p>Creative online coaching and webinar promotional banner.</p>
+<button class="choose-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);"  onclick="chooseCard('CARD #08')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #09</div>
+<h2>NEET/JEE Preparation</h2>
+<p>High-converting competitive exam coaching poster template.</p>
+<button class="choose-btn" onclick="chooseCard('CARD #09')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 10 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #10</div>
+<h2>Smart Study Banner</h2>
+<p>Minimal futuristic education social media post design.</p>
+<button class="choose-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);"  onclick="chooseCard('CARD #10')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 11 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #11</div>
+<h2>Crash Course Layout</h2>
+<p>Premium coaching crash course advertisement template.</p>
+<button class="choose-btn" onclick="chooseCard('CARD #11')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 12 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #12</div>
+<h2>Creative Education Poster</h2>
+<p>Modern colorful tuition promotional social media banner.</p>
+<button class="choose-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);"  onclick="chooseCard('CARD #12')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 13 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #13</div>
+<h2>Programming Bootcamp</h2>
+<p>Tech-inspired coding academy promotion poster design.</p>
+<button class="choose-btn" onclick="chooseCard('CARD #13')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 14 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #14</div>
+<h2>Premium Coaching Banner</h2>
+<p>Professional institute and tuition center ad template.</p>
+<button class="choose-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);"  onclick="chooseCard('CARD #14')">Choose This Design</button>
+</div>
+</div>
+
+<!-- 15 -->
+<div class="poster">
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200&auto=format&fit=crop">
+<div class="poster-content">
+<div class="poster-number">CARD #15</div>
+<h2>Social Media Tuition Ad</h2>
+<p>Trending futuristic education advertisement poster layout.</p>
+<button class="choose-btn" onclick="chooseCard('CARD #15')">Choose This Design</button>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Axenova Agency — Premium Tuition Poster Collection
+</div>
+
+<script>
+
+function chooseCard(cardNumber){
+
+const message =
+`Hello Axenova 👋
+
+I want to order a Tuition Poster Design.
+
+Selected Design:
+${cardNumber}
+
+Please send customization details.`;
+
+const encoded = encodeURIComponent(message);
+
+window.open(
+`https://wa.me/918759982362?text=${encoded}`,
+'_blank'
+);
+
+}
+
+</script>
+
+</body>
+</html>
